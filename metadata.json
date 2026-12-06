@@ -1,0 +1,6 @@
+{
+  "name": "Shiv Enterprise Tours and Travels | College and Tour Bus Service",
+  "description": "Safe, punctual, and comfortable college, staff, corporate, and tour bus transportation service in Talegaon Dabhade, Maval, and Pune by Shiv Enterprise Tours and Travels.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
