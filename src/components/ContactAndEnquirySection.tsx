@@ -360,7 +360,7 @@ export const ContactAndEnquirySection: React.FC<ContactAndEnquirySectionProps> =
             <div className="w-full bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 shadow-xs space-y-4">
               <div className="w-full h-72 sm:h-auto sm:aspect-video rounded-xl overflow-hidden border border-slate-200 bg-[#F4F6FA]">
                 <iframe
-                  title="Shiv Enterprises Bus Services Office Map"
+                  title="Shiv Enterprises Bus Service Office Map"
                   src={officeMapEmbedUrl}
                   className="w-full h-full border-0 block"
                   loading="lazy"

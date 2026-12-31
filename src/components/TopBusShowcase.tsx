@@ -27,7 +27,7 @@ export const TopBusShowcase: React.FC = () => {
   return (
     <section
       id="fleet"
-      aria-label="Shiv Enterprises Bus Services Fleet Photos"
+      aria-label="Shiv Enterprises Bus Service Fleet Photos"
       className="w-full max-w-full overflow-x-hidden scroll-mt-[68px] lg:scroll-mt-[81px] bg-[#F4F6FA] border-b border-slate-200/80 py-8 sm:py-12"
     >
       <div className="w-full mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

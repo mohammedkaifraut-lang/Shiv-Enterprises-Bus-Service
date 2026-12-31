@@ -71,7 +71,7 @@ export const Footer: React.FC<FooterProps> = ({
         </div>
 
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-white/75 text-center sm:text-left">
-          <p>© {currentYear} Shiv Enterprises Bus Services. All rights reserved.</p>
+          <p>© {currentYear} Shiv Enterprises Bus Service. All rights reserved.</p>
           <p className="text-white/65">Website designed by MK Website Developers.</p>
         </div>
       </div>

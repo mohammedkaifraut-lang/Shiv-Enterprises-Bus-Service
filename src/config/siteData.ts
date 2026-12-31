@@ -72,17 +72,17 @@ export const IMAGES = {
   topBusPhotos: [
     {
       src: '/images/bus-route-front.jpg',
-      alt: 'Shiv Enterprises Bus Services White and Yellow Tata Marcopolo Starbus on route',
+      alt: 'Shiv Enterprises Bus Service White and Yellow Tata Marcopolo Starbus on route',
       caption: 'College & University Route Bus (MH 14 KQ 9842)',
     },
     {
       src: '/images/bus-coach-orange.jpg',
-      alt: 'Shiv Enterprises Bus Services Orange Coach Front View',
+      alt: 'Shiv Enterprises Bus Service Orange Coach Front View',
       caption: 'Dedicated Campus & Institutional Coach (MH 43 H 7759)',
     },
     {
       src: '/images/bus-route-side.jpg',
-      alt: 'Shiv Enterprises Bus Services Tata Marcopolo Starbus Side Profile',
+      alt: 'Shiv Enterprises Bus Service Tata Marcopolo Starbus Side Profile',
       caption: 'Daily Student & Staff Commute Fleet',
     },
   ],
@@ -173,14 +173,14 @@ export const FAQ_ITEMS: readonly FaqItem[] = [
       'For institutional, corporate, or private group bookings, please call or WhatsApp us in advance with your travel date, pickup location, and passenger count so we can reserve the right buses for you.',
   },
   {
-    question: 'What is the fastest way to contact Shiv Enterprises Bus Services?',
+    question: 'What is the fastest way to contact Shiv Enterprises Bus Service?',
     answer:
       'You can tap the Call Now or WhatsApp Us buttons anywhere on this page to connect directly with Mr. Sagar Kakade, or visit our office at Shaniwar Peth, Talegaon Dabhade.',
   },
 ];
 
 export const DATA: SiteDataConfig = {
-  COMPANY_NAME: 'Shiv Enterprises Bus Services',
+  COMPANY_NAME: 'Shiv Enterprises Bus Service',
   COMPANY_SUBTITLE: '',
   OWNER_NAME: 'Mr. Sagar Kakade',
   OWNER_PHONE: '+91 99704 56805',
@@ -193,7 +193,7 @@ export const DATA: SiteDataConfig = {
     },
     {
       id: 'business',
-      label: 'Shiv Enterprises Bus Services (Business Email)',
+      label: 'Shiv Enterprises Bus Service (Business Email)',
       email: 'shiventerprises12012@gmail.com',
     },
   ],

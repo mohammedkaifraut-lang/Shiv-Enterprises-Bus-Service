@@ -29,8 +29,8 @@ test('phone formatting produces valid tel and WhatsApp numbers', () => {
   assert.equal(formatPhoneForTel('   '), '');
   assert.equal(formatPhoneForWhatsApp('   '), '');
   assert.equal(buildWhatsAppUrl('', 'Hello'), '');
-  const waUrl = buildWhatsAppUrl('+91 99704 56805', 'Hello Shiv Enterprises Bus Services');
-  assert.equal(waUrl, 'https://wa.me/919970456805?text=Hello%20Shiv%20Enterprises%20Bus%20Services');
+  const waUrl = buildWhatsAppUrl('+91 99704 56805', 'Hello Shiv Enterprises Bus Service');
+  assert.equal(waUrl, 'https://wa.me/919970456805?text=Hello%20Shiv%20Enterprises%20Bus%20Service');
 });
 
 test('email formatting produces valid mailto URLs without whitespace', () => {
@@ -127,5 +127,5 @@ test('validateAndBuildEnquiry enforces required fields and builds WhatsApp paylo
 test('buildCollegeWhatsAppMessage references the chosen college', () => {
   const msg = buildCollegeWhatsAppMessage(DATA.COLLEGES[0], DATA.COMPANY_NAME);
   assert.ok(msg.includes('Pimpri Chinchwad University'));
-  assert.ok(msg.includes('Shiv Enterprises Bus Services'));
+  assert.ok(msg.includes('Shiv Enterprises Bus Service'));
 });

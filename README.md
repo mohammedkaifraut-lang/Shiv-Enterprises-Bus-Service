@@ -1,6 +1,6 @@
-# Shiv Enterprises Bus Services
+# Shiv Enterprises Bus Service
 
-Production-ready, responsive single-page website for **Shiv Enterprises Bus Services** (Talegaon Dabhade, Maval, Pune). Built as a fast, static web application with React, TypeScript, Tailwind CSS, and Framer Motion (`motion`).
+Production-ready, responsive single-page website for **Shiv Enterprises Bus Service** (Talegaon Dabhade, Maval, Pune). Built as a fast, static web application with React, TypeScript, Tailwind CSS, and Framer Motion (`motion`).
 
 ## Features
 

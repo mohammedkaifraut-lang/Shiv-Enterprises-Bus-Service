@@ -18,7 +18,7 @@ export const FloatingActions: React.FC<FloatingActionsProps> = ({
     >
       <a
         href={telHref}
-        aria-label="Call Shiv Enterprises Bus Services Now"
+        aria-label="Call Shiv Enterprises Bus Service Now"
         className="sm:hidden min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-heading font-semibold text-base border border-white/20 transition-colors"
       >
         <Phone className="w-4 h-4 text-[#FFB703] shrink-0" />
@@ -29,7 +29,7 @@ export const FloatingActions: React.FC<FloatingActionsProps> = ({
         href={whatsAppHref}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Chat on WhatsApp with Shiv Enterprises Bus Services"
+        aria-label="Chat on WhatsApp with Shiv Enterprises Bus Service"
         className="min-h-[44px] sm:min-h-[48px] inline-flex items-center justify-center gap-2 px-4 py-2.5 sm:px-5 sm:py-3 rounded-xl sm:rounded-full bg-[#D63B3B] hover:bg-[#B82E2E] text-white font-heading font-semibold text-base shadow-lg sm:transition-transform sm:hover:scale-105"
       >
         <MessageCircle className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />

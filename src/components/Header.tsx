@@ -111,7 +111,7 @@ export const Header: React.FC<HeaderProps> = ({
 
             <a
               href={telHref}
-              aria-label="Call Shiv Enterprises Bus Services"
+              aria-label="Call Shiv Enterprises Bus Service"
               className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-full bg-[#D63B3B] hover:bg-[#B82E2E] text-white shadow-xs transition-colors shrink-0"
             >
               <Phone className="w-5 h-5" />
