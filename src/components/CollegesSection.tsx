@@ -9,6 +9,7 @@ import {
   buildWhatsAppUrl,
   buildCollegeWhatsAppMessage,
   formatPhoneForTel,
+  openExternalUrl,
   sanitizeFactValue,
 } from '../utils/siteHelpers';
 
@@ -43,11 +44,7 @@ export const CollegesSection: React.FC<CollegesSectionProps> = ({ colleges }) =>
         url: fallbackUrl,
         note: 'Opening Google Maps directions to destination.',
       });
-      const anchor = document.createElement('a');
-      anchor.href = fallbackUrl;
-      anchor.target = '_blank';
-      anchor.rel = 'noopener noreferrer';
-      anchor.click();
+      openExternalUrl(fallbackUrl);
       return;
     }
 
@@ -70,11 +67,7 @@ export const CollegesSection: React.FC<CollegesSectionProps> = ({ colleges }) =>
           url: liveUrl,
           note: 'Live location found! Tap the link below if Google Maps did not open automatically.',
         });
-        const anchor = document.createElement('a');
-        anchor.href = liveUrl;
-        anchor.target = '_blank';
-        anchor.rel = 'noopener noreferrer';
-        anchor.click();
+        openExternalUrl(liveUrl);
       },
       () => {
         setGeoStatus({
@@ -83,11 +76,7 @@ export const CollegesSection: React.FC<CollegesSectionProps> = ({ colleges }) =>
           url: fallbackUrl,
           note: 'Location permission unavailable—using Google Maps destination directions.',
         });
-        const anchor = document.createElement('a');
-        anchor.href = fallbackUrl;
-        anchor.target = '_blank';
-        anchor.rel = 'noopener noreferrer';
-        anchor.click();
+        openExternalUrl(fallbackUrl);
       },
       { enableHighAccuracy: true, timeout: 6000 }
     );
@@ -98,17 +87,17 @@ export const CollegesSection: React.FC<CollegesSectionProps> = ({ colleges }) =>
   return (
     <section
       id="colleges"
-      className="w-full max-w-full overflow-x-hidden py-16 sm:py-24 bg-[#F4F6FA]"
+      className="w-full max-w-full overflow-x-hidden scroll-mt-[68px] lg:scroll-mt-[81px] pt-8 pb-16 sm:pt-10 sm:pb-24 bg-[#F4F6FA]"
     >
       <div className="w-full mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#D63B3B] mb-2">
+          <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.2em] text-[#D63B3B] mb-2">
             Daily Routes & Institutional Coverage
           </p>
-          <h2 className="font-heading text-3xl md:text-5xl font-bold text-[#14213D] tracking-tight">
+          <h2 className="font-heading text-2xl min-[360px]:text-3xl md:text-5xl font-bold text-[#14213D] tracking-tight break-words">
             Colleges We Serve
           </h2>
-          <p className="mt-3 text-sm sm:text-base text-slate-600">
+          <p className="mt-3 text-base text-slate-600 leading-relaxed">
             Select an institution below to view the campus map, get live directions, or confirm bus timings on WhatsApp.
           </p>
         </div>
@@ -192,13 +181,13 @@ export const CollegesSection: React.FC<CollegesSectionProps> = ({ colleges }) =>
 
                         {/* Confirmation Copy */}
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl bg-[#F4F6FA] border border-slate-200/80 w-full">
-                          <p className="text-sm sm:text-base font-medium text-[#14213D] min-w-0 break-words">
-                            Shiv Enterprise buses run to{' '}
+                          <p className="text-base font-medium text-[#14213D] min-w-0 break-words">
+                            {DATA.COMPANY_NAME} serves{' '}
                             <span className="font-bold">{primaryName}</span>. Call us to confirm your route and timings.
                           </p>
                           <a
                             href={telHref}
-                            className="inline-flex items-center gap-2 min-h-[44px] text-sm font-semibold text-[#D63B3B] hover:underline shrink-0"
+                            className="inline-flex items-center gap-2 min-h-[44px] text-base font-semibold text-[#D63B3B] hover:underline shrink-0"
                           >
                             <PhoneCall className="w-4 h-4 shrink-0" />
                             <span>{sanitizeFactValue(DATA.OWNER_PHONE)}</span>
@@ -211,7 +200,7 @@ export const CollegesSection: React.FC<CollegesSectionProps> = ({ colleges }) =>
                             href={cleanMapLink}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#14213D] hover:bg-[#1E315C] text-white text-sm font-semibold text-center transition-colors"
+                            className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#14213D] hover:bg-[#1E315C] text-white text-base sm:text-sm font-semibold text-center transition-colors"
                           >
                             <MapPin className="w-4 h-4 text-[#FFB703] shrink-0" />
                             <span>Open in Google Maps</span>
@@ -220,7 +209,7 @@ export const CollegesSection: React.FC<CollegesSectionProps> = ({ colleges }) =>
                           <button
                             type="button"
                             onClick={() => handleLiveDirections(college, idx)}
-                            className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-white hover:bg-[#F4F6FA] text-[#14213D] border border-slate-300 text-sm font-semibold text-center transition-colors cursor-pointer"
+                            className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-white hover:bg-[#F4F6FA] text-[#14213D] border border-slate-300 text-base sm:text-sm font-semibold text-center transition-colors cursor-pointer"
                           >
                             <Navigation className="w-4 h-4 text-[#D63B3B] shrink-0" />
                             <span>Directions from My Live Location</span>
@@ -230,7 +219,7 @@ export const CollegesSection: React.FC<CollegesSectionProps> = ({ colleges }) =>
                             href={whatsappUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#D63B3B] hover:bg-[#B82E2E] text-white text-sm font-semibold text-center transition-colors"
+                            className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-[#D63B3B] hover:bg-[#B82E2E] text-white text-base sm:text-sm font-semibold text-center transition-colors"
                           >
                             <MessageCircle className="w-4 h-4 shrink-0" />
                             <span>Ask on WhatsApp</span>

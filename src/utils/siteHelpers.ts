@@ -1,44 +1,73 @@
 import type { CollegeItem, SiteDataConfig } from '../config/siteData';
 
 /**
- * Strips brackets or placeholder markers (e.g. "[e.g. ...]") and returns clean text.
- * If the string is empty or a template example ("e.g. ..."), returns empty string.
+ * Strips outer brackets or placeholder markers (e.g. "[e.g. ...]") and returns clean text.
+ * Returns an empty string for blank values or template placeholder strings.
  */
 export function sanitizeFactValue(raw?: string | null): string {
   if (!raw) return '';
   const trimmed = raw.trim().replace(/^\[|\]$/g, '').trim();
   if (!trimmed) return '';
-  if (/^e\.g\./i.test(trimmed) || /^sample/i.test(trimmed) || /^placeholder/i.test(trimmed)) {
+  if (/^(e\.g\.|sample|placeholder)/i.test(trimmed)) {
     return '';
   }
   return trimmed;
 }
 
 /**
- * Normalizes a phone string into digits-only format for WhatsApp links (e.g. "919970456805")
- * and tel: hrefs (e.g. "+919970456805").
+ * Normalizes a phone string for use in tel: links (e.g. "+919970456805").
  */
 export function formatPhoneForTel(phone: string): string {
-  const cleaned = sanitizeFactValue(phone).replace(/[^\d+]/g, '');
-  return cleaned || '+919970456805';
-}
-
-export function formatPhoneForWhatsApp(phone: string): string {
-  const digits = sanitizeFactValue(phone).replace(/\D/g, '');
-  return digits || '919970456805';
+  return sanitizeFactValue(phone).replace(/[^\d+]/g, '');
 }
 
 /**
- * Builds a WhatsApp URL with a pre-filled message.
+ * Normalizes a phone string to digits only for WhatsApp URLs (e.g. "919970456805").
+ */
+export function formatPhoneForWhatsApp(phone: string): string {
+  return sanitizeFactValue(phone).replace(/\D/g, '');
+}
+
+/**
+ * Builds a WhatsApp chat URL with a URL-encoded pre-filled message.
  */
 export function buildWhatsAppUrl(phone: string, message: string): string {
   const waNumber = formatPhoneForWhatsApp(phone);
+  if (!waNumber) return '';
   return `https://wa.me/${waNumber}?text=${encodeURIComponent(message.trim())}`;
 }
 
 /**
+ * Strips whitespace and brackets from an email string so mailto: links parse cleanly
+ * across Gmail, Outlook, Apple Mail, and mobile email clients.
+ */
+export function formatEmailAddress(email: string): string {
+  return sanitizeFactValue(email).replace(/\s+/g, '');
+}
+
+/**
+ * Builds a valid mailto: URL for an email address.
+ */
+export function buildMailtoUrl(email: string): string {
+  const cleanEmail = formatEmailAddress(email);
+  return cleanEmail ? `mailto:${cleanEmail}` : '';
+}
+
+/**
+ * Opens an external URL in a new browser tab safely without using window.open.
+ */
+export function openExternalUrl(url: string): void {
+  if (typeof document === 'undefined' || !url) return;
+  const anchor = document.createElement('a');
+  anchor.href = url;
+  anchor.target = '_blank';
+  anchor.rel = 'noopener noreferrer';
+  anchor.click();
+}
+
+/**
  * Extracts the primary English line and optional secondary regional (Devanagari) line
- * from a college/organization name without dropping either.
+ * from a bilingual college or organization name.
  */
 export function splitBilingualName(fullName: string): {
   primaryName: string;
@@ -51,21 +80,17 @@ export function splitBilingualName(fullName: string): {
     .map((line) => line.trim())
     .filter(Boolean);
 
-  const primaryName = lines[0] || clean;
-  const secondaryName = lines.slice(1).join(' ');
-  const singleLineName = lines.join(' / ');
-
   return {
-    primaryName,
-    secondaryName,
-    singleLineName,
+    primaryName: lines[0] || clean,
+    secondaryName: lines.slice(1).join(' '),
+    singleLineName: lines.join(' / '),
   };
 }
 
 /**
  * Builds an embeddable Google Maps iframe URL for a college or office address.
- * Short links (maps.app.goo.gl / goo.gl) cannot be directly embedded in an iframe due to X-Frame-Options,
- * so we fall back to `https://www.google.com/maps?q=<query>&output=embed`.
+ * Short links (maps.app.goo.gl / goo.gl) cannot be embedded directly in iframes,
+ * so this falls back to a standard Google Maps query embed URL.
  */
 export function buildGoogleMapsEmbedUrl(nameOrAddress: string, mapLink?: string): string {
   const cleanLink = sanitizeFactValue(mapLink);
@@ -78,7 +103,7 @@ export function buildGoogleMapsEmbedUrl(nameOrAddress: string, mapLink?: string)
 }
 
 /**
- * Builds a Google Maps directions link from an optional live origin coordinate pair to a destination.
+ * Builds a Google Maps directions link from optional origin coordinates to a destination.
  */
 export function buildDirectionsUrl(
   destinationName: string,
@@ -98,7 +123,7 @@ export function buildDirectionsUrl(
 }
 
 /**
- * Parses numeric value and suffix from a counter string like "12" or "21+ Buses".
+ * Parses numeric target and suffix text from a stat string such as "12" or "21+ Buses".
  */
 export function parseCounterSpec(raw: string): {
   hasValue: boolean;
@@ -123,7 +148,7 @@ export function parseCounterSpec(raw: string): {
 }
 
 /**
- * Determines which optional data-driven sections should be rendered according to the Honesty Rules.
+ * Determines which optional data-driven sections should render based on populated config fields.
  */
 export function getVisibleSections(data: SiteDataConfig) {
   const yearsSpec = parseCounterSpec(data.YEARS_IN_BUSINESS);
@@ -168,7 +193,7 @@ export interface EnquiryValidationResult {
 }
 
 /**
- * Validates the enquiry form and constructs the pre-filled WhatsApp message.
+ * Validates the enquiry form input and constructs the pre-filled WhatsApp message.
  */
 export function validateAndBuildEnquiry(
   input: EnquiryFormInput,
@@ -218,7 +243,7 @@ export function validateAndBuildEnquiry(
 }
 
 /**
- * Builds the college-specific WhatsApp enquiry text.
+ * Builds the college-specific WhatsApp enquiry message.
  */
 export function buildCollegeWhatsAppMessage(college: CollegeItem, companyName: string): string {
   const { primaryName } = splitBilingualName(college.name);

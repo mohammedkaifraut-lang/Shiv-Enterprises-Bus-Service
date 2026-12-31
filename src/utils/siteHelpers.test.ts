@@ -6,6 +6,8 @@ import {
   formatPhoneForTel,
   formatPhoneForWhatsApp,
   buildWhatsAppUrl,
+  formatEmailAddress,
+  buildMailtoUrl,
   splitBilingualName,
   buildGoogleMapsEmbedUrl,
   buildDirectionsUrl,
@@ -24,8 +26,19 @@ test('sanitizeFactValue strips brackets and filters out e.g. placeholders', () =
 test('phone formatting produces valid tel and WhatsApp numbers', () => {
   assert.equal(formatPhoneForTel('+91 99704 56805'), '+919970456805');
   assert.equal(formatPhoneForWhatsApp('+91 99704 56805'), '919970456805');
-  const waUrl = buildWhatsAppUrl('+91 99704 56805', 'Hello Shiv Enterprise');
-  assert.equal(waUrl, 'https://wa.me/919970456805?text=Hello%20Shiv%20Enterprise');
+  assert.equal(formatPhoneForTel('   '), '');
+  assert.equal(formatPhoneForWhatsApp('   '), '');
+  assert.equal(buildWhatsAppUrl('', 'Hello'), '');
+  const waUrl = buildWhatsAppUrl('+91 99704 56805', 'Hello Shiv Enterprises Bus Services');
+  assert.equal(waUrl, 'https://wa.me/919970456805?text=Hello%20Shiv%20Enterprises%20Bus%20Services');
+});
+
+test('email formatting produces valid mailto URLs without whitespace', () => {
+  assert.equal(formatEmailAddress('sagarkakade1212@gmail.com'), 'sagarkakade1212@gmail.com');
+  assert.equal(formatEmailAddress('Shiv Enterprises 12012@gmail.com'), 'ShivEnterprises12012@gmail.com');
+  assert.equal(buildMailtoUrl('sagarkakade1212@gmail.com'), 'mailto:sagarkakade1212@gmail.com');
+  assert.equal(buildMailtoUrl('shiventerprises12012@gmail.com'), 'mailto:shiventerprises12012@gmail.com');
+  assert.equal(buildMailtoUrl('   '), '');
 });
 
 test('splitBilingualName separates English and Devanagari lines cleanly', () => {
@@ -114,5 +127,5 @@ test('validateAndBuildEnquiry enforces required fields and builds WhatsApp paylo
 test('buildCollegeWhatsAppMessage references the chosen college', () => {
   const msg = buildCollegeWhatsAppMessage(DATA.COLLEGES[0], DATA.COMPANY_NAME);
   assert.ok(msg.includes('Pimpri Chinchwad University'));
-  assert.ok(msg.includes('SHIV ENTERPRISE'));
+  assert.ok(msg.includes('Shiv Enterprises Bus Services'));
 });

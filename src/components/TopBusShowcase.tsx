@@ -1,10 +1,21 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { IMAGES, DATA } from '../config/siteData';
 import { ResilientImage } from './ResilientImage';
 import { Expand, X } from 'lucide-react';
 
 export const TopBusShowcase: React.FC = () => {
   const [selectedPhotoIndex, setSelectedPhotoIndex] = useState<number | null>(null);
+
+  useEffect(() => {
+    if (selectedPhotoIndex === null) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setSelectedPhotoIndex(null);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [selectedPhotoIndex]);
 
   if (!IMAGES.topBusPhotos || IMAGES.topBusPhotos.length === 0) {
     return null;
@@ -15,20 +26,21 @@ export const TopBusShowcase: React.FC = () => {
 
   return (
     <section
-      aria-label="Shiv Enterprise Real Fleet Photos"
-      className="w-full max-w-full overflow-x-hidden bg-[#F4F6FA] border-b border-slate-200/80 py-6 sm:py-8"
+      id="fleet"
+      aria-label="Shiv Enterprises Bus Services Fleet Photos"
+      className="w-full max-w-full overflow-x-hidden scroll-mt-[68px] lg:scroll-mt-[81px] bg-[#F4F6FA] border-b border-slate-200/80 py-8 sm:py-12"
     >
       <div className="w-full mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
           <div className="min-w-0">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#D63B3B]">
-              {DATA.COMPANY_NAME} · {DATA.COMPANY_SUBTITLE}
+            <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] text-[#D63B3B]">
+              {DATA.COMPANY_NAME}
             </p>
-            <h2 className="font-heading text-xl sm:text-2xl font-bold text-[#14213D]">
+            <h2 className="font-heading text-xl min-[360px]:text-2xl font-bold text-[#14213D] break-words">
               Our Active College & Institutional Bus Fleet
             </h2>
           </div>
-          <p className="text-xs sm:text-sm text-slate-600">
+          <p className="text-sm sm:text-base text-slate-600">
             Tap any bus photo to view full screen
           </p>
         </div>
@@ -47,14 +59,16 @@ export const TopBusShowcase: React.FC = () => {
                   src={photo.src}
                   alt={photo.alt}
                   fallbackLabel={photo.caption}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
                 />
               </div>
               <div className="absolute inset-0 bg-gradient-to-t from-[#14213D]/90 via-[#14213D]/20 to-transparent flex items-end justify-between p-4">
-                <span className="text-xs sm:text-sm font-medium text-white leading-snug pr-2 min-w-0 break-words">
+                <span className="text-sm font-medium text-white leading-snug pr-2 min-w-0 break-words">
                   {photo.caption}
                 </span>
-                <span className="w-9 h-9 rounded-lg bg-white/15 backdrop-blur-sm text-white flex items-center justify-center shrink-0 group-hover:bg-[#D63B3B] transition-colors">
+                <span className="w-11 h-11 rounded-lg bg-white/15 backdrop-blur-sm text-white flex items-center justify-center shrink-0 group-hover:bg-[#D63B3B] transition-colors">
                   <Expand className="w-4 h-4" />
                 </span>
               </div>
